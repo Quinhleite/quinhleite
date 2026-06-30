@@ -1,0 +1,100 @@
+@charset "utf-8";
+/* CSS Document */
+/* =====================================================================
+   ADDON CSS - Trang Giỏ hàng đầy đủ (giohang.html) & Thanh toán (thanhtoan.html)
+   Nối thêm vào style.css gốc, dùng chung biến màu --primary, --surface, v.v.
+   ===================================================================== */
+ 
+/* ---------- Bố cục 2 cột: danh sách + tóm tắt ---------- */
+.cart-page-grid { display: grid; grid-template-columns: 1fr 360px; gap: 28px; align-items: start; }
+.cart-page-grid.is-empty { grid-template-columns: 1fr; }
+.cart-full-list { display: flex; flex-direction: column; gap: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
+ 
+.cart-row { display: grid; grid-template-columns: 64px 1fr auto auto auto; align-items: center; gap: 14px; padding: 16px 18px; border-bottom: 1px solid var(--border); }
+.cart-row:last-child { border-bottom: none; }
+.cart-row img { width: 64px; height: 64px; border-radius: var(--radius-sm); object-fit: cover; background: var(--surface-2); }
+.cart-row-info h4 { font-family: var(--font-body); font-size: .98rem; margin-bottom: 4px; }
+.cart-row-price { color: var(--muted); font-size: .85rem; }
+.cart-row-total { font-weight: 700; color: var(--primary-strong); min-width: 96px; text-align: right; }
+ 
+.cart-full-empty { text-align: center; padding: 70px 20px; color: var(--muted); max-width: 480px; margin: 0 auto; }
+.cart-full-empty .ic { font-size: 2.4rem; margin-bottom: 14px; }
+.cart-full-empty .btn { margin-top: 18px; }
+ 
+/* ---------- Tóm tắt đơn hàng / mã giảm giá ---------- */
+.cart-summary, .checkout-summary {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 24px; box-shadow: var(--shadow-sm); position: sticky; top: 92px;
+}
+.cart-summary h3, .checkout-summary h3 { font-size: 1.1rem; margin-bottom: 18px; }
+ 
+.coupon-box { display: flex; gap: 8px; margin-bottom: 6px; }
+.coupon-box input {
+  flex: 1; padding: 11px 14px; border-radius: var(--radius-sm); border: 1.5px solid var(--border);
+  background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: .9rem; outline: none;
+  text-transform: uppercase;
+}
+.coupon-box input:focus { border-color: var(--primary); }
+.coupon-box button { white-space: nowrap; padding: 11px 18px; font-size: .88rem; }
+.coupon-msg { font-size: .82rem; margin-bottom: 10px; min-height: 0; display: none; }
+.coupon-msg.show { display: block; }
+.coupon-msg.ok { color: var(--accent); }
+.coupon-msg.err { color: var(--primary-strong); }
+.coupon-hint { font-size: .78rem; color: var(--muted); margin-bottom: 16px; }
+.coupon-hint b { color: var(--text); }
+ 
+.coupon-applied-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--bg-soft); border: 1px dashed var(--accent); border-radius: var(--radius-sm);
+  padding: 10px 14px; margin-bottom: 16px;
+}
+.coupon-applied-row .coupon-applied-code { font-weight: 700; color: var(--primary-strong); font-family: var(--font-head); }
+.coupon-applied-row .coupon-applied-desc { font-size: .8rem; color: var(--muted); display: block; }
+.coupon-remove { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1rem; }
+.coupon-remove:hover { color: var(--primary-strong); }
+ 
+.summary-row { display: flex; justify-content: space-between; padding: 8px 0; font-size: .92rem; color: var(--muted); }
+.summary-row span:last-child { color: var(--text); font-weight: 600; }
+.summary-row.discount span:last-child { color: var(--accent); }
+.summary-row.total { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 14px; font-size: 1.15rem; font-weight: 700; color: var(--text); }
+.summary-row.total span:last-child { color: var(--primary-strong); }
+ 
+/* ---------- Trang thanh toán ---------- */
+.checkout-grid { display: grid; grid-template-columns: 1fr 380px; gap: 28px; align-items: start; }
+.checkout-form-card, .checkout-summary { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow-sm); }
+.checkout-form-card h3 { font-size: 1.1rem; margin-bottom: 18px; }
+.checkout-section { margin-bottom: 28px; }
+.checkout-section:last-child { margin-bottom: 0; }
+.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field-err { display: block; color: var(--primary-strong); font-size: .78rem; margin-top: 5px; min-height: 0; }
+.form-group input.invalid, .form-group textarea.invalid { border-color: var(--primary-strong); }
+ 
+.pay-options { display: flex; flex-direction: column; gap: 12px; }
+.pay-option {
+  display: block; border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+  padding: 14px 16px; cursor: pointer; transition: border-color .2s, background .2s;
+}
+.pay-option.active { border-color: var(--primary); background: var(--bg-soft); }
+.pay-option-head { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.pay-option-head input { accent-color: var(--primary); width: 17px; height: 17px; }
+.pay-option-desc { font-size: .82rem; color: var(--muted); margin-left: 27px; margin-top: 2px; }
+.pay-extra-fields { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border); display: grid; gap: 12px; }
+ 
+.co-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.co-item:last-child { border-bottom: none; }
+.co-item img { width: 50px; height: 50px; border-radius: var(--radius-sm); object-fit: cover; background: var(--surface-2); }
+.co-item-info { flex: 1; }
+.co-item-info h4 { font-size: .88rem; font-family: var(--font-body); margin-bottom: 2px; }
+.co-item-info span { font-size: .78rem; color: var(--muted); }
+.co-item-price { font-weight: 700; font-size: .85rem; color: var(--primary-strong); }
+.co-coupon-row { display: flex; align-items: center; gap: 8px; font-size: .82rem; color: var(--muted); padding: 6px 0; }
+.co-coupon-code { font-weight: 700; color: var(--primary-strong); background: var(--bg-soft); padding: 2px 9px; border-radius: 999px; }
+ 
+@media (max-width: 980px) {
+  .cart-page-grid, .checkout-grid { grid-template-columns: 1fr; }
+  .cart-summary, .checkout-summary { position: static; }
+  .cart-row { grid-template-columns: 50px 1fr auto; row-gap: 8px; }
+  .cart-row-total { grid-column: 3; }
+  .cart-row .qty { grid-column: 2 / span 2; justify-self: start; }
+  .form-row-2 { grid-template-columns: 1fr; }
+}

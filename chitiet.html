@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết sản phẩm - Hoa & Trà Quinh Leite</title>
+  <meta name="description" content="Xem chi tiết sản phẩm tại Hoa & Trà Quinh Leite.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/style.css">
+  <link rel="stylesheet" href="styles/style-addon.css">
+  <style>
+    /* ── Trang chi tiết sản phẩm ── */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+ 
+    /* Ảnh chính */
+    .detail-img-wrap {
+      position: sticky;
+      top: 92px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      aspect-ratio: 4/5;
+      background: var(--surface-2);
+    }
+    .detail-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+ 
+    /* Nội dung bên phải */
+    .detail-info { display: flex; flex-direction: column; gap: 18px; }
+ 
+    .detail-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .detail-badge {
+      background: var(--primary); color: #fff;
+      font-size: .75rem; font-weight: 700;
+      padding: 5px 13px; border-radius: 999px;
+    }
+    .detail-cat {
+      background: var(--surface-2); color: var(--accent);
+      font-size: .75rem; font-weight: 700;
+      padding: 5px 13px; border-radius: 999px;
+    }
+ 
+    .detail-name {
+      font-family: var(--font-head);
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      color: var(--text);
+      line-height: 1.2;
+      margin: 0;
+    }
+ 
+    /* Đánh giá sao */
+    .detail-rating {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .stars { display: flex; gap: 2px; }
+    .star {
+      font-size: 1.1rem;
+      color: #ddd;
+    }
+    .star.full { color: var(--gold); }
+    .star.half {
+      position: relative;
+      color: #ddd;
+    }
+    .star.half::before {
+      content: "★";
+      position: absolute;
+      left: 0; top: 0;
+      width: 50%;
+      overflow: hidden;
+      color: var(--gold);
+    }
+    .rating-text { font-size: .9rem; color: var(--muted); }
+    .rating-count { font-size: .9rem; color: var(--muted); }
+ 
+    /* Giá */
+    .detail-price {
+      font-family: var(--font-head);
+      font-size: 2rem;
+      color: var(--primary-strong);
+      font-weight: 700;
+    }
+ 
+    /* Mô tả */
+    .detail-desc {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: .95rem;
+      padding: 16px;
+      background: var(--bg-soft);
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--primary);
+    }
+ 
+    /* Số lượng */
+    .qty-label { font-weight: 700; font-size: .9rem; margin-bottom: 8px; }
+    .qty-wrap {
+      display: flex; align-items: center; gap: 0;
+      background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 999px; width: fit-content; overflow: hidden;
+    }
+    .qty-btn {
+      width: 44px; height: 44px; border: none; cursor: pointer;
+      background: transparent; color: var(--text); font-size: 1.3rem;
+      font-weight: 700; transition: background .2s; display: flex;
+      align-items: center; justify-content: center;
+    }
+    .qty-btn:hover { background: var(--surface-2); }
+    .qty-num {
+      min-width: 52px; text-align: center; font-weight: 700;
+      font-size: 1.05rem; color: var(--text); user-select: none;
+    }
+ 
+    /* Nút hành động */
+    .detail-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .detail-actions .btn { flex: 1; min-width: 140px; justify-content: center; }
+ 
+    /* Lượt mua */
+    .sold-info {
+      font-size: .85rem; color: var(--muted);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .sold-info span { color: var(--primary-strong); font-weight: 700; }
+ 
+    /* Divider */
+    .detail-divider {
+      border: none; border-top: 1px solid var(--border); margin: 4px 0;
+    }
+ 
+    /* Phần đánh giá */
+    .reviews-section { margin-top: 60px; }
+    .reviews-section h3 { font-size: 1.4rem; margin-bottom: 24px; }
+    .review-summary {
+      display: flex; align-items: center; gap: 32px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px; margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .review-big-num {
+      font-family: var(--font-head); font-size: 3.5rem;
+      color: var(--primary-strong); font-weight: 700; line-height: 1;
+    }
+    .review-big-stars { margin-top: 6px; }
+    .review-big-text { font-size: .85rem; color: var(--muted); margin-top: 4px; }
+    .review-bars { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .review-bar-row { display: flex; align-items: center; gap: 10px; font-size: .82rem; }
+    .review-bar-track {
+      flex: 1; height: 7px; background: var(--border);
+      border-radius: 999px; overflow: hidden;
+    }
+    .review-bar-fill {
+      height: 100%; background: var(--gold); border-radius: 999px;
+    }
+ 
+    .review-list { display: flex; flex-direction: column; gap: 18px; }
+    .review-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .review-head {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 10px;
+    }
+    .review-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--primary); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-family: var(--font-head); font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .review-meta h4 { font-size: .95rem; font-family: var(--font-body); margin-bottom: 2px; }
+    .review-meta small { color: var(--muted); font-size: .78rem; }
+    .review-body { color: var(--muted); font-size: .88rem; line-height: 1.6; }
+ 
+    /* Sản phẩm liên quan */
+    .related-section { margin-top: 60px; }
+    .related-section h3 { font-size: 1.4rem; margin-bottom: 24px; }
+ 
+    /* Breadcrumb */
+    .detail-breadcrumb {
+      font-size: .85rem; color: var(--muted);
+      display: flex; align-items: center; gap: 6px;
+      margin-bottom: 28px; flex-wrap: wrap;
+    }
+    .detail-breadcrumb a:hover { color: var(--primary-strong); }
+    .detail-breadcrumb span { color: var(--border); }
+ 
+    /* Responsive */
+    @media (max-width: 760px) {
+      .detail-grid { grid-template-columns: 1fr; gap: 24px; }
+      .detail-img-wrap { position: static; aspect-ratio: 1/1; }
+      .review-summary { flex-direction: column; gap: 18px; }
+      .detail-actions { flex-direction: column; }
+      .detail-actions .btn { min-width: unset; }
+    }
+  </style>
+</head>
+<body>
+ 
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <img data-img="images/logo" alt="Logo Hoa & Trà Quinh Leite">
+        <span class="brand-text">Quinh Leite<small>Hoa &amp; Trà</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Điều hướng chính">
+        <a href="index.html">Trang chủ</a>
+        <a href="sanpham.html">Sản phẩm</a>
+        <a href="khuyenmai.html">Khuyến mãi</a>
+        <a href="gioithieu.html">Giới thiệu</a>
+        <a href="lienhe.html">Liên hệ</a>
+        <a href="giohang.html">Giỏ Hàng</a>
+        <a href="taikhoan.html">Tài Khoản</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" title="Chế độ sáng/tối" aria-label="Đổi chế độ sáng tối">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>
+        </button>
+        <a class="icon-btn" href="taikhoan.html" title="Tài khoản" aria-label="Tài khoản">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+        <button class="icon-btn" id="cartBtn" title="Giỏ hàng" aria-label="Mở giỏ hàng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-count">0</span>
+        </button>
+        <button class="icon-btn menu-toggle" id="menuToggle" title="Menu" aria-label="Mở menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+ 
+  <!-- ============ NỘI DUNG CHI TIẾT ============ -->
+  <section class="section" style="padding-top:36px">
+    <div class="container">
+ 
+      <!-- Breadcrumb -->
+      <div class="detail-breadcrumb" id="breadcrumb">
+        <a href="index.html">Trang chủ</a>
+        <span>›</span>
+        <a href="sanpham.html">Sản phẩm</a>
+        <span>›</span>
+        <span id="bcName" style="color:var(--text)">Đang tải...</span>
+      </div>
+ 
+      <!-- Grid chi tiết -->
+      <div class="detail-grid" id="detailGrid">
+        <!-- Ảnh -->
+        <div class="detail-img-wrap">
+          <img id="detailImg" src="" alt="Ảnh sản phẩm">
+        </div>
+ 
+        <!-- Thông tin -->
+        <div class="detail-info">
+          <div class="detail-badges" id="detailBadges"></div>
+          <h1 class="detail-name" id="detailName">Đang tải...</h1>
+ 
+          <!-- Đánh giá -->
+          <div class="detail-rating">
+            <div class="stars" id="detailStars"></div>
+            <span class="rating-text" id="detailRatingText"></span>
+            <span class="rating-count" id="detailRatingCount"></span>
+          </div>
+ 
+          <!-- Lượt mua -->
+          <div class="sold-info">
+            🛍️ Đã bán <span id="detailSold"></span> sản phẩm
+          </div>
+ 
+          <hr class="detail-divider">
+ 
+          <!-- Giá -->
+          <div class="detail-price" id="detailPrice"></div>
+ 
+          <!-- Mô tả -->
+          <div class="detail-desc" id="detailDesc"></div>
+ 
+          <hr class="detail-divider">
+ 
+          <!-- Số lượng -->
+          <div>
+            <div class="qty-label">Số lượng</div>
+            <div class="qty-wrap">
+              <button class="qty-btn" id="qtyMinus" aria-label="Giảm số lượng">−</button>
+              <div class="qty-num" id="qtyNum">1</div>
+              <button class="qty-btn" id="qtyPlus" aria-label="Tăng số lượng">+</button>
+            </div>
+          </div>
+ 
+          <!-- Nút hành động -->
+          <div class="detail-actions">
+            <button class="btn btn-outline" id="btnAddCart" style="gap:8px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+              Thêm vào giỏ
+            </button>
+            <button class="btn btn-primary" id="btnBuyNow" style="gap:8px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              Mua ngay
+            </button>
+          </div>
+ 
+          <!-- Chính sách nhỏ -->
+          <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:4px">
+            <span style="font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:5px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              Giao nội thành 2-4h
+            </span>
+            <span style="font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:5px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+              Gói quà miễn phí
+            </span>
+            <span style="font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:5px">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Cam kết hàng tươi
+            </span>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- ============ ĐÁNH GIÁ ============ -->
+      <div class="reviews-section">
+        <h3>Đánh giá từ khách hàng</h3>
+        <div class="review-summary">
+          <div>
+            <div class="review-big-num" id="reviewBigNum">4.8</div>
+            <div class="review-big-stars stars">
+              <span class="star full">★</span>
+              <span class="star full">★</span>
+              <span class="star full">★</span>
+              <span class="star full">★</span>
+              <span class="star half">★</span>
+            </div>
+            <div class="review-big-text" id="reviewBigText">Dựa trên đánh giá</div>
+          </div>
+          <div class="review-bars" id="reviewBars"></div>
+        </div>
+        <div class="review-list" id="reviewList"></div>
+      </div>
+ 
+      <!-- ============ SẢN PHẨM LIÊN QUAN ============ -->
+      <div class="related-section">
+        <h3>Sản phẩm liên quan</h3>
+        <div class="product-grid" id="relatedGrid"></div>
+      </div>
+ 
+    </div>
+  </section>
+ 
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">
+            <img data-img="images/logo" alt="Logo Quinh Leite">
+            <span class="brand-text" style="font-family:var(--font-head);font-weight:700;font-size:1.15rem">Quinh Leite</span>
+          </div>
+          <p>Hoa tươi, trà thảo mộc và quà tặng phong cách pastel dịu dàng.</p>
+          <div class="social-row">
+            <a href="lienhe.html" title="Facebook" aria-label="Facebook"><img data-img="images/fb" alt="Facebook Quinh Leite"></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Khám phá</h4>
+          <ul>
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="sanpham.html">Sản phẩm</a></li>
+            <li><a href="khuyenmai.html">Khuyến mãi</a></li>
+            <li><a href="gioithieu.html">Giới thiệu</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Hỗ trợ</h4>
+          <ul>
+            <li><a href="lienhe.html">Liên hệ</a></li>
+            <li><a href="taikhoan.html">Tài khoản</a></li>
+            <li><a href="lienhe.html">Chính sách giao hàng</a></li>
+            <li><a href="lienhe.html">Câu hỏi thường gặp</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Liên hệ</h4>
+          <p>134 Đường Hoa Trà, Quận 1, TP.HCM</p>
+          <p>Hotline: 0900 134 134</p>
+          <p>Email: hello@quinhleite.vn</p>
+          <p>Mở cửa: 8:00 - 21:00 hằng ngày</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © <span id="year">2026</span> Hoa &amp; Trà Quinh Leite. T25-TKDH2-THIỀU KIM QUỲNH.
+        <p class="visit-count">🌸 Đã có <span class="visit-count-num">...</span> lượt truy cập</p>
+      </div>
+    </div>
+  </footer>
+ 
+  <!-- ============ GIỎ HÀNG ============ -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Giỏ hàng">
+    <div class="cart-head">
+      <h3>Giỏ hàng của bạn</h3>
+      <button class="icon-btn" id="cartClose" aria-label="Đóng giỏ hàng">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-foot">
+      <div class="cart-total"><span>Tổng cộng</span><span id="cartTotal">0đ</span></div>
+      <button class="btn btn-primary btn-block" id="checkoutBtn">Thanh toán</button>
+    </div>
+  </aside>
+ 
+  <!-- ============ CHATBOT ============ -->
+  <button class="chat-fab" id="chatFab" aria-label="Mở chat tư vấn">
+    <img src="images/chatbor.png" alt="Trợ lý Quinh Leite">
+  </button>
+  <div class="chat-panel" id="chatPanel">
+    <div class="chat-header">
+      <img data-img="images/chatbor.png" alt="Trợ lý Quinh Leite">
+      <div>
+        <h4>Trợ lý Quinh Leite</h4>
+        <small>Thường trả lời ngay</small>
+      </div>
+      <button class="icon-btn" id="chatCloseBtn" style="margin-left:auto;background:rgba(255,255,255,.2);color:#fff" aria-label="Đóng chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="chat-msg bot">Xin chào! Mình là trợ lý của Quinh Leite. Mình có thể giúp gì cho bạn nè?</div>
+    </div>
+    <div class="chat-quick">
+      <button>Khuyến mãi</button>
+      <button>Phí ship</button>
+      <button>Giờ mở cửa</button>
+      <button>Địa chỉ</button>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="chatInput" placeholder="Nhập tin nhắn..." aria-label="Nhập tin nhắn">
+      <button id="chatSend" aria-label="Gửi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>
+      </button>
+    </div>
+  </div>
+ 
+  <script src="scripts/products2.js"></script>
+  <script src="scripts/main.js"></script>
+  <script src="scripts/visitcounter.js"></script>
+  <script>
+  (function () {
+ 
+    /* ── Đọc id từ URL ── */
+    var params = new URLSearchParams(window.location.search);
+    var pid = parseInt(params.get("id"), 10);
+    var product = PRODUCTS.find(function (p) { return p.id === pid; });
+ 
+    /* ── Nếu không tìm thấy sản phẩm ── */
+    if (!product) {
+      document.getElementById("detailGrid").innerHTML =
+        '<div style="grid-column:1/-1;text-align:center;padding:60px 0;color:var(--muted)">' +
+        '<p style="font-size:1.2rem;margin-bottom:18px">Không tìm thấy sản phẩm này 🌸</p>' +
+        '<a href="sanpham.html" class="btn btn-primary">Xem tất cả sản phẩm</a>' +
+        '</div>';
+      return;
+    }
+ 
+    /* ── Cập nhật title trang ── */
+    document.title = product.name + " - Hoa & Trà Quinh Leite";
+ 
+    /* ── Breadcrumb ── */
+    document.getElementById("bcName").textContent = product.name;
+ 
+    /* ── Ảnh ── */
+    var imgEl = document.getElementById("detailImg");
+    imgEl.alt = product.name;
+    imgEl.dataset.img = "images/" + product.img;
+ 
+    /* ── Badges & danh mục ── */
+    var catInfo = CATEGORIES.find(function (c) { return c.key === product.cat; }) || {};
+    var badgesHtml = "";
+    if (product.badge) {
+      badgesHtml += '<span class="detail-badge">' + product.badge + "</span>";
+    }
+    badgesHtml += '<span class="detail-cat">' + (catInfo.label || "") + "</span>";
+    document.getElementById("detailBadges").innerHTML = badgesHtml;
+ 
+    /* ── Tên ── */
+    document.getElementById("detailName").textContent = product.name;
+ 
+    /* ── Giá ── */
+    document.getElementById("detailPrice").textContent = formatPrice(product.price);
+ 
+    /* ── Mô tả ── */
+    document.getElementById("detailDesc").textContent = product.desc;
+ 
+    /* ── Đánh giá sao (tạo ngẫu nhiên có seed theo id, trông tự nhiên) ── */
+    var ratings = [4.5, 4.7, 4.8, 4.6, 5.0, 4.4, 4.9];
+    var rating = ratings[product.id % ratings.length];
+    var reviewCounts = [18, 32, 47, 25, 61, 13, 89, 44];
+    var totalReviews = reviewCounts[product.id % reviewCounts.length];
+ 
+    function renderStars(container, val) {
+      var html = "";
+      for (var i = 1; i <= 5; i++) {
+        if (val >= i) html += '<span class="star full">★</span>';
+        else if (val >= i - 0.5) html += '<span class="star half">★</span>';
+        else html += '<span class="star">★</span>';
+      }
+      container.innerHTML = html;
+    }
+    renderStars(document.getElementById("detailStars"), rating);
+    document.getElementById("detailRatingText").textContent = rating.toFixed(1) + "/5";
+    document.getElementById("detailRatingCount").textContent = "(" + totalReviews + " đánh giá)";
+ 
+    /* ── Lượt mua ── */
+    var soldNums = [124, 89, 203, 57, 312, 76, 445, 168];
+    document.getElementById("detailSold").textContent =
+      soldNums[product.id % soldNums.length].toLocaleString("vi-VN");
+ 
+    /* ── Số lượng ── */
+    var qty = 1;
+    document.getElementById("qtyMinus").addEventListener("click", function () {
+      if (qty > 1) { qty--; document.getElementById("qtyNum").textContent = qty; }
+    });
+    document.getElementById("qtyPlus").addEventListener("click", function () {
+      qty++;
+      document.getElementById("qtyNum").textContent = qty;
+    });
+ 
+    /* ── Nút Thêm vào giỏ ── */
+    document.getElementById("btnAddCart").addEventListener("click", function () {
+      for (var i = 0; i < qty; i++) {
+        if (typeof addToCart === "function") addToCart(product.id);
+      }
+      if (typeof showToast === "function") showToast("Đã thêm " + qty + " " + product.name + " vào giỏ!");
+      window.location.href = "giohang.html";
+    });
+ 
+    /* ── Nút Mua ngay ── */
+    document.getElementById("btnBuyNow").addEventListener("click", function () {
+      for (var i = 0; i < qty; i++) {
+        if (typeof addToCart === "function") addToCart(product.id);
+      }
+      window.location.href = "thanhtoan.html";
+    });
+ 
+    /* ── Render ảnh ── */
+    initImages(document.getElementById("detailGrid"));
+ 
+    /* ── Phần đánh giá ── */
+    var reviewBigText = document.getElementById("reviewBigText");
+    reviewBigText.textContent = "Dựa trên " + totalReviews + " đánh giá";
+ 
+    var barData = [
+      { star: 5, pct: 72 },
+      { star: 4, pct: 18 },
+      { star: 3, pct: 6  },
+      { star: 2, pct: 3  },
+      { star: 1, pct: 1  },
+    ];
+    var barsHtml = "";
+    barData.forEach(function (b) {
+      barsHtml +=
+        '<div class="review-bar-row">' +
+        '<span style="min-width:14px">' + b.star + '</span>' +
+        '<span style="color:var(--gold)">★</span>' +
+        '<div class="review-bar-track"><div class="review-bar-fill" style="width:' + b.pct + '%"></div></div>' +
+        '<span style="min-width:30px;color:var(--muted)">' + b.pct + '%</span>' +
+        '</div>';
+    });
+    document.getElementById("reviewBars").innerHTML = barsHtml;
+ 
+    /* Reviews mẫu */
+    var sampleReviews = [
+      { name: "Ngọc Anh", date: "15/06/2026", star: 5, text: "Sản phẩm rất đẹp và thơm, đóng gói cẩn thận, giao hàng nhanh. Mình rất hài lòng, sẽ ủng hộ lần sau!" },
+      { name: "Minh Thy",  date: "10/06/2026", star: 5, text: "Mua tặng bạn, bạn thích lắm! Hoa tươi, trà thơm, gói quà xinh xắn. Quinh Leite làm tốt lắm 🌸" },
+      { name: "Phương Vy", date: "02/06/2026", star: 4, text: "Chất lượng ok, giá hợp lý. Mình trừ 1 sao vì giao hơi trễ hơn dự kiến nhưng tổng thể vẫn ổn ạ." },
+    ];
+    var reviewHtml = "";
+    sampleReviews.forEach(function (r) {
+      var starsHtml = "";
+      for (var i = 1; i <= 5; i++) {
+        starsHtml += '<span class="star ' + (i <= r.star ? "full" : "") + '">★</span>';
+      }
+      reviewHtml +=
+        '<div class="review-item">' +
+        '<div class="review-head">' +
+        '<div class="review-avatar">' + r.name.charAt(0) + '</div>' +
+        '<div class="review-meta"><h4>' + r.name + '</h4><small>' + r.date + '</small></div>' +
+        '<div class="stars" style="margin-left:auto">' + starsHtml + '</div>' +
+        '</div>' +
+        '<p class="review-body">' + r.text + '</p>' +
+        '</div>';
+    });
+    document.getElementById("reviewList").innerHTML = reviewHtml;
+ 
+    /* ── Sản phẩm liên quan (cùng danh mục, khác id, tối đa 4) ── */
+    var related = PRODUCTS.filter(function (p) {
+      return p.cat === product.cat && p.id !== product.id;
+    }).slice(0, 4);
+    if (related.length === 0) {
+      related = PRODUCTS.filter(function (p) { return p.id !== product.id; }).slice(0, 4);
+    }
+    document.getElementById("relatedGrid").innerHTML = related.map(productCardHTML).join("");
+    initImages(document.getElementById("relatedGrid"));
+ 
+    /* ── Reveal animation ── */
+    if (typeof initReveal === "function") initReveal();
+ 
+  })();
+  </script>
+</body>
+</html>
